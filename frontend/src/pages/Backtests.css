@@ -1,0 +1,66 @@
+.backtests-container {
+  padding: 24px;
+}
+
+.backtests-container .ant-card {
+  border-radius: 12px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+}
+
+.backtests-container .ant-card-head {
+  border-bottom: 1px solid #f0f0f0;
+}
+
+.backtest-status {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.backtest-progress {
+  margin-top: 4px;
+}
+
+.backtest-detail-stats {
+  background: #fafafa;
+  padding: 16px;
+  border-radius: 8px;
+  margin-bottom: 16px;
+}
+
+.backtest-chart {
+  margin-bottom: 16px;
+}
+
+.backtest-metrics {
+  text-align: center;
+}
+
+.backtest-metrics .ant-statistic-title {
+  color: #666;
+  font-size: 12px;
+}
+
+.backtest-metrics .ant-statistic-content {
+  font-size: 18px;
+  font-weight: 600;
+}
+
+@media (max-width: 768px) {
+  .backtests-container {
+    padding: 16px;
+  }
+
+  .backtests-container .ant-table {
+    font-size: 12px;
+  }
+
+  .backtests-container .ant-btn {
+    padding: 0 8px;
+    font-size: 12px;
+  }
+
+  .backtest-metrics .ant-statistic-content {
+    font-size: 16px;
+  }
+}

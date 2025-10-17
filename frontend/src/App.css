@@ -1,0 +1,97 @@
+.App {
+  text-align: center;
+}
+
+.App-logo {
+  height: 40vmin;
+  pointer-events: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .App-logo {
+    animation: App-logo-spin infinite 20s linear;
+  }
+}
+
+.App-header {
+  background-color: #282c34;
+  padding: 20px;
+  color: white;
+}
+
+.App-link {
+  color: #61dafb;
+}
+
+@keyframes App-logo-spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* Custom styles for the quant platform */
+.quant-dashboard {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  min-height: 100vh;
+}
+
+.quant-card {
+  border-radius: 12px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  transition: all 0.3s ease;
+}
+
+.quant-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.15);
+}
+
+.quant-chart {
+  background: white;
+  border-radius: 8px;
+  padding: 16px;
+  margin: 16px 0;
+}
+
+.quant-metric {
+  text-align: center;
+  padding: 20px;
+}
+
+.quant-metric-value {
+  font-size: 2rem;
+  font-weight: bold;
+  color: #1890ff;
+}
+
+.quant-metric-label {
+  font-size: 0.9rem;
+  color: #666;
+  margin-top: 8px;
+}
+
+.quant-positive {
+  color: #52c41a;
+}
+
+.quant-negative {
+  color: #ff4d4f;
+}
+
+.quant-neutral {
+  color: #8c8c8c;
+}
+
+/* Responsive design */
+@media (max-width: 768px) {
+  .quant-metric-value {
+    font-size: 1.5rem;
+  }
+
+  .quant-card {
+    margin: 8px 0;
+  }
+}

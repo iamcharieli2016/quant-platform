@@ -1,0 +1,47 @@
+.strategies-container {
+  padding: 24px;
+}
+
+.strategies-container .ant-card {
+  border-radius: 12px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+}
+
+.strategies-container .ant-card-head {
+  border-bottom: 1px solid #f0f0f0;
+}
+
+.quant-positive {
+  color: #52c41a;
+  font-weight: 500;
+}
+
+.quant-negative {
+  color: #ff4d4f;
+  font-weight: 500;
+}
+
+.strategy-form .ant-form-item-label {
+  font-weight: 500;
+}
+
+.strategy-code-editor {
+  font-family: 'Monaco', 'Menlo', 'Ubuntu Mono', monospace;
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+@media (max-width: 768px) {
+  .strategies-container {
+    padding: 16px;
+  }
+
+  .strategies-container .ant-table {
+    font-size: 12px;
+  }
+
+  .strategies-container .ant-btn {
+    padding: 0 8px;
+    font-size: 12px;
+  }
+}

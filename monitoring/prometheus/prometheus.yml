@@ -1,0 +1,182 @@
+global:
+  scrape_interval: 15s
+  evaluation_interval: 15s
+
+rule_files:
+  - "rules/*.yml"
+
+alerting:
+  alertmanagers:
+    - static_configs:
+        - targets:
+          - alertmanager:9093
+
+scrape_configs:
+  # Prometheus self-monitoring
+  - job_name: 'prometheus'
+    static_configs:
+      - targets: ['localhost:9090']
+
+  # Backend API metrics
+  - job_name: 'quant-backend'
+    static_configs:
+      - targets: ['backend:8000']
+    metrics_path: '/metrics'
+    scrape_interval: 10s
+    scrape_timeout: 5s
+
+  # Redis metrics
+  - job_name: 'redis'
+    static_configs:
+      - targets: ['redis:6379']
+    metrics_path: '/metrics'
+
+  # PostgreSQL metrics
+  - job_name: 'postgres'
+    static_configs:
+      - targets: ['postgres:5432']
+    metrics_path: '/metrics'
+
+  # Flink metrics
+  - job_name: 'flink-jobmanager'
+    static_configs:
+      - targets: ['jobmanager:8081']
+    metrics_path: '/metrics'
+
+  - job_name: 'flink-taskmanager'
+    static_configs:
+      - targets: ['taskmanager:8081']
+    metrics_path: '/metrics'
+
+  # Node exporter for system metrics
+  - job_name: 'node-exporter'
+    static_configs:
+      - targets: ['node-exporter:9100']
+
+  # Kafka metrics
+  - job_name: 'kafka'
+    static_configs:
+      - targets: ['kafka:9092']
+    metrics_path: '/metrics'
+
+  # Grafana metrics
+  - job_name: 'grafana'
+    static_configs:
+      - targets: ['grafana:3000']
+    metrics_path: '/metrics"
+
+# Recording rules for aggregated metrics
+recording_rules:
+  - name: quant_platform_rules
+    rules:
+      - record: quant:portfolio_value_5m
+        expr: avg_over_time(quant_portfolio_value[5m])
+
+      - record: quant:strategy_performance_1h
+        expr: avg_over_time(quant_strategy_return[1h])
+
+      - record: quant:market_volatility_15m
+        expr: stddev_over_time(quant_market_index[15m])
+
+      - record: quant:system_health_score
+        expr: |
+          (
+            up{job="quant-backend"} * 40 +
+            up{job="redis"} * 20 +
+            up{job="postgres"} * 20 +
+            up{job="kafka"} * 20
+          ) / 100
+
+# Alerting rules
+alerting_rules:
+  - name: quant_platform_alerts
+    rules:
+      - alert: BackendServiceDown
+        expr: up{job="quant-backend"} == 0
+        for: 1m
+        labels:
+          severity: critical
+        annotations:
+          summary: "Backend service is down"
+          description: "Backend service has been down for more than 1 minute"
+
+      - alert: HighErrorRate
+        expr: rate(flask_http_requests_total{status=~"5.."}[5m]) > 0.1
+        for: 2m
+        labels:
+          severity: warning
+        annotations:
+          summary: "High error rate detected"
+          description: "Error rate is above 10% for more than 2 minutes"
+
+      - alert: DatabaseConnectionFailed
+        expr: up{job="postgres"} == 0
+        for: 1m
+        labels:
+          severity: critical
+        annotations:
+          summary: "Database connection failed"
+          description: "PostgreSQL database is not accessible"
+
+      - alert: RedisConnectionFailed
+        expr: up{job="redis"} == 0
+        for: 1m
+        labels:
+          severity: critical
+        annotations:
+          summary: "Redis connection failed"
+          description: "Redis cache server is not accessible"
+
+      - alert: KafkaConnectionFailed
+        expr: up{job="kafka"} == 0
+        for: 1m
+        labels:
+          severity: critical
+        annotations:
+          summary: "Kafka connection failed"
+          description: "Kafka message broker is not accessible"
+
+      - alert: HighMemoryUsage
+        expr: (node_memory_MemTotal_bytes - node_memory_MemAvailable_bytes) / node_memory_MemTotal_bytes > 0.8
+        for: 5m
+        labels:
+          severity: warning
+        annotations:
+          summary: "High memory usage"
+          description: "Memory usage is above 80%"
+
+      - alert: HighCPUUsage
+        expr: 100 - (avg by(instance) (rate(node_cpu_seconds_total{mode="idle"}[5m])) * 100) > 80
+        for: 5m
+        labels:
+          severity: warning
+        annotations:
+          summary: "High CPU usage"
+          description: "CPU usage is above 80%"
+
+      - alert: PortfolioDrawdown
+        expr: quant_portfolio_drawdown > 0.2
+        for: 10m
+        labels:
+          severity: warning
+        annotations:
+          summary: "Portfolio drawdown exceeded 20%"
+          description: "Portfolio has experienced a drawdown of more than 20%"
+
+      - alert: StrategyUnderperforming
+        expr: quant_strategy_return_30d < -0.1
+        for: 1d
+        labels:
+          severity: warning
+        annotations:
+          summary: "Strategy underperforming"
+          description: "Strategy has negative returns of more than 10% over 30 days"
+
+      - alert: MarketDataLatency
+        expr: quant_market_data_latency_seconds > 5
+        for: 2m
+        labels:
+          severity: warning
+        annotations:
+          summary: "High market data latency"
+          description: "Market data latency is above 5 seconds"

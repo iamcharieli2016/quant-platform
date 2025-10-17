@@ -1,0 +1,64 @@
+.portfolios-container {
+  padding: 24px;
+}
+
+.portfolios-container .ant-card {
+  border-radius: 12px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+}
+
+.portfolios-container .ant-card-head {
+  border-bottom: 1px solid #f0f0f0;
+}
+
+.portfolio-stats {
+  background: #fafafa;
+  padding: 16px;
+  border-radius: 8px;
+  margin-bottom: 16px;
+}
+
+.portfolio-chart {
+  margin-bottom: 16px;
+}
+
+.portfolio-holdings .ant-table {
+  font-size: 12px;
+}
+
+.portfolio-performance {
+  text-align: center;
+}
+
+.portfolio-performance .ant-statistic-title {
+  color: #666;
+  font-size: 12px;
+}
+
+.portfolio-performance .ant-statistic-content {
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.portfolio-tabs .ant-tabs-tabpane {
+  padding: 16px 0;
+}
+
+@media (max-width: 768px) {
+  .portfolios-container {
+    padding: 16px;
+  }
+
+  .portfolios-container .ant-table {
+    font-size: 12px;
+  }
+
+  .portfolios-container .ant-btn {
+    padding: 0 8px;
+    font-size: 12px;
+  }
+
+  .portfolio-performance .ant-statistic-content {
+    font-size: 14px;
+  }
+}
